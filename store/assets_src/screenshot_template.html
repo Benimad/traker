@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Store screenshot</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; }
+  body {
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#2563EB 0%,#0EA5E9 100%);
+    display:flex; flex-direction:column; align-items:center;
+    position:relative;
+  }
+  body.dark { background:linear-gradient(160deg,#0F172A 0%,#1E3A8A 100%); }
+  /* soft decorative circles */
+  .blob { position:absolute; border-radius:50%; background:rgba(255,255,255,.08); }
+  .b1 { width:520px; height:520px; top:-180px; left:-160px; }
+  .b2 { width:420px; height:420px; bottom:-120px; right:-140px; }
+  .caption { text-align:center; padding:96px 90px 0; z-index:2; }
+  .caption h1 { color:#fff; font-size:74px; font-weight:800; letter-spacing:-1.5px; line-height:1.15; }
+  .caption p { color:rgba(255,255,255,.88); font-size:36px; font-weight:500; margin-top:22px; line-height:1.4; }
+  .device {
+    z-index:2; margin-top:72px;
+    width:780px; height:1300px;             /* bottom extends past canvas */
+    border-radius:64px 64px 0 0;
+    background:#0B1220;
+    padding:22px 22px 0;
+    box-shadow:0 40px 120px rgba(2,6,23,.45);
+  }
+  .screen {
+    width:100%; height:100%;
+    border-radius:44px 44px 0 0;
+    overflow:hidden; position:relative;
+  }
+  /* scale slightly to crop the emulator's edge artifact */
+  .screen img {
+    position:absolute; top:-1.5%; left:-1.5%;
+    width:103%; height:auto;
+  }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="caption">
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+  </div>
+  <div class="device"><div class="screen"><img id="shot" alt=""></div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('title').textContent = q.get('title') || '';
+  document.getElementById('sub').textContent = q.get('sub') || '';
+  document.getElementById('shot').src = 'img/' + (q.get('img') || 'dashboard_light.png');
+  if (q.get('dark') === '1') document.body.classList.add('dark');
+</script>
+</body>
+</html>

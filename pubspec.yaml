@@ -1,0 +1,87 @@
+name: pocketflow
+description: "PocketFlow - Offline-first personal expense tracker."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Navigation
+  go_router: ^16.0.0
+
+  # Local storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  # Formatting
+  intl: ^0.20.2
+
+  # Charts
+  fl_chart: ^1.0.0
+
+  # Ads
+  google_mobile_ads: ^6.0.0
+
+  # Notifications
+  flutter_local_notifications: ^19.0.0
+  timezone: ^0.10.1
+
+  # Export & share
+  share_plus: ^11.0.0
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  file_selector: ^1.0.3
+
+  # UI
+  dynamic_color: ^1.7.0
+  flutter_slidable: ^4.0.0
+  flutter_animate: ^4.5.2
+  confetti: ^0.8.0
+
+  # Utils
+  equatable: ^2.0.7
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/icon_background.png"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/icon_foreground.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-ExtraBold.ttf
+          weight: 800
